@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Real-Time Collaborative Canvas
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="./style.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- JOIN SCREEN -->
+    <!-- ========================= -->
+
+    <section
+        id="joinPanel"
+        class="join-panel"
+    >
+
+        <div class="join-card">
+
+            <h1>
+                Collaborative Canvas
+            </h1>
+
+            <p>
+                Draw together in real time.
+            </p>
+
+
+            <label for="userNameInput">
+                Your Name
+            </label>
+
+            <input
+                id="userNameInput"
+                type="text"
+                placeholder="Enter your name"
+                autocomplete="off"
+            >
+
+
+            <label for="roomIdInput">
+                Room ID
+            </label>
+
+            <input
+                id="roomIdInput"
+                type="text"
+                placeholder="Enter room ID"
+                autocomplete="off"
+            >
+
+
+            <button id="joinBtn">
+                Join Canvas
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- MAIN APPLICATION -->
+    <!-- ========================= -->
+
+    <section
+        id="appPanel"
+        class="app-panel hidden"
+    >
+
+        <!-- HEADER -->
+
+        <header class="top-bar">
+
+            <div>
+
+                <h1>
+                    Collaborative Canvas
+                </h1>
+
+                <span id="roomInfo">
+                    Room:
+                </span>
+
+            </div>
+
+
+            <div class="connection-info">
+
+                <span id="connectionStatus">
+                    ● Disconnected
+                </span>
+
+                <span>
+                    Users:
+                    <strong id="userCount">
+                        0
+                    </strong>
+                </span>
+
+                <span>
+                    Latency:
+                    <strong id="latency">
+                        -- ms
+                    </strong>
+                </span>
+
+                <span>
+                    FPS:
+                    <strong id="fps">
+                        60 FPS
+                    </strong>
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- TOOLBAR -->
+
+        <div class="toolbar">
+
+            <button
+                id="brushBtn"
+                class="active"
+            >
+                Brush
+            </button>
+
+
+            <button id="eraserBtn">
+                Eraser
+            </button>
+
+
+            <label>
+                Color
+
+                <input
+                    id="colorPicker"
+                    type="color"
+                    value="#000000"
+                >
+
+            </label>
+
+
+            <label>
+                Width
+
+                <input
+                    id="widthPicker"
+                    type="range"
+                    min="1"
+                    max="40"
+                    value="5"
+                >
+
+                <span id="widthValue">
+                    5
+                </span>
+
+            </label>
+
+
+            <button id="undoBtn">
+                Undo
+            </button>
+
+
+            <button id="redoBtn">
+                Redo
+            </button>
+
+        </div>
+
+
+        <!-- CANVAS AREA -->
+
+        <main class="canvas-wrapper">
+
+            <div class="canvas-container">
+
+                <canvas
+                    id="drawingCanvas"
+                ></canvas>
+
+
+                <!--
+                    Remote user cursors are rendered
+                    here above the canvas.
+                -->
+
+                <div
+                    id="cursorLayer"
+                ></div>
+
+            </div>
+
+        </main>
+
+    </section>
+
+
+    <!-- TYPESCRIPT APPLICATION -->
+
+    <script
+    type="module"
+    src="./main.js"
+></script>
+
+</body>
+
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "collaborative-canvas",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Real-time collaborative drawing canvas using TypeScript and WebSockets",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && node dist/server/server.js",
+    "dev": "npm run build && node server/server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.7.0"
+  }
+}
